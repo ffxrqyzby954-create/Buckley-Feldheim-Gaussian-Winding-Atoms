@@ -1,6 +1,6 @@
 # The exceptional frequency for the winding of a stationary Gaussian process
 
-Zhouding Liu · 27 December 2026 · AI-assisted preprint without independent peer review.
+Zhouding Liu · 27 December 2026 · Preprint without independent peer review.
 
 [Manuscript](Winding.pdf) · [LaTeX](Winding.tex) · [Metadata](result.json) · [Citation](CITATION.cff)
 
