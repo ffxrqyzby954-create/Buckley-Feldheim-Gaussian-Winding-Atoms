@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: Please cite the manuscript and its version. This is an AI-assisted research preprint,
+  without independent peer review.
+title: The exceptional frequency for the winding of a stationary Gaussian process
+type: generic
+authors:
+- family-names: Liu
+  given-names: Zhouding
+version: 1.0.0
+date-released: '2026-12-27'
+repository-code: https://github.com/ffxrqyzby954-create/Buckley-Feldheim-Gaussian-Winding-Atoms
+keywords:
+- Buckley Feldheim Theorem 4
+- stationary Gaussian winding
+- quadratic winding variance
+- spectral barycenter
+- Gaussian analytic functions
+- Wiener chaos
+- mean motion
+- increment of argument
+- spectral atom
+- winding number
+abstract: An atom at the spectral mean alone is compatible with linear winding variance even
+  for an entire proper complex Gaussian process. A nonzero quadratic coefficient occurs exactly
+  for an atom away from the mean. The coefficient is given by an explicit convolution sum. A
+  centered first derivative in L2 characterizes linear variance under local integrability of
+  the variance kernel. The chaos and extended-variance formulas assume only a first absolute
+  spectral moment.

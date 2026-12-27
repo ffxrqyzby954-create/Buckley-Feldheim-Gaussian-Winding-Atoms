@@ -1,0 +1,255 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.02in,includeheadfoot,headheight=12pt,headsep=7pt,footskip=15pt]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{microtype}
+\microtypesetup{protrusion=false}
+\setlength{\footskip}{11pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\de}{\mathrm d}
+\newcommand{\lo}{\underline{\gamma}}
+\newcommand{\hi}{\overline{\gamma}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\author{Zhouding Liu}
+\date{December 27, 2026}
+\hypersetup{pdfauthor={Zhouding Liu}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\WT}{W_T}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\dd}{\,d}
+\title[The exceptional frequency for winding]{The exceptional frequency for the winding of a stationary Gaussian process}
+\subjclass[2020]{Primary 60G15, 60G10. Secondary 60H07, 30B20}
+\keywords{Gaussian winding, spectral atom, stationary Gaussian process, mean motion, Wiener chaos}
+\hypersetup{pdftitle={The exceptional frequency for the winding of a stationary Gaussian process},
+pdfkeywords={Buckley Feldheim converse Theorem 4, Gaussian winding, spectral barycenter, quadratic variance, Gaussian analytic function}}
+\begin{document}
+\begin{abstract}
+Buckley and Feldheim asked whether an atom in the spectrum of a complex stationary Gaussian
+process forces quadratic winding variance. The answer depends on its location.
+Precisely the atoms away from the spectral mean contribute to the quadratic coefficient.
+We compute that coefficient and characterize linear variance. A single atom at the mean
+is compatible with linear variance even for entire functions. A spectral expansion also gives
+the variance formula, with infinite values allowed, under a finite first absolute spectral moment.
+\end{abstract}
+\maketitle
+
+\section{An atom invisible to the quadratic term}
+Let $f$ be a centered proper complex stationary Gaussian process of unit variance.
+Thus $\E f(t)f(s)=0$ and $\E f(t)\overline{f(0)}=\int e^{-it\lambda}\rho(d\lambda)$.
+We exclude a one-point spectrum. Assume $\int|\lambda|\rho(d\lambda)<\infty$.
+Let $\mu$ be the mean of $\rho$, let $\nu$ be the law of $\lambda-\mu$ under $\rho$, and put
+\[
+ r(t)=\int e^{-itx}\nu(dx),\qquad
+ K(t)=\frac{|r'(t)|^2}{1-|r(t)|^2}.
+\]
+Values at $|r|=1$ are immaterial. These times form a proper closed subgroup of $\R$.
+Write $\Delta(T)$ for the continuous change of argument of $f$ on $[0,T]$ in radians.
+The existence of a continuous version avoiding zero is proved below.
+
+\begin{theorem}\label{main}
+Suppose $K$ is locally integrable, as holds in particular for every finite second spectral moment.
+Then $\E\Delta(T)=-\mu T$ and
+\begin{equation}\label{quad}
+ \lim_{T\to\infty}\frac{\Var\Delta(T)}{T^2}
+ =\sum_{k\ge1}\frac1{k^2}\sum_{x\in\R}x^2\,\nu^{*k}(\{x\})^2 .
+\end{equation}
+Only atoms enter the inner sum. The limit is positive exactly when $\rho$ has an atom outside
+$\{\mu\}$. Moreover
+\begin{equation}\label{lin}
+ \lim_{T\to\infty}\frac{\Var\Delta(T)}{T}=\int_{\R}K(t)\dd t\in(0,\infty],
+\end{equation}
+and this is finite exactly when the signed measure $x\nu(dx)$ has an $L^2$ density.
+The centered winding divided by $T$ converges in $L^2$.
+\end{theorem}
+
+This answers the third question at the end of \cite[\S2.1]{BF} in the published version,
+the proposed converse to Theorem 4. The first bullet of \cite[Remark 1.5, arXiv version]{F}
+about a horizontal argument increment also needs the exception at the mean.
+This concerns the increment on one line. The zero count in a strip is a different statistic.
+For $0<a<1$, take
+\[
+ \rho=a\delta_0+(1-a)\,\mathrm{Unif}[-1,1],\qquad r(t)=a+(1-a)\frac{\sin t}{t}.
+\]
+The process has an entire version by the power series of its spectral integral
+(the expected absolute series is finite on every disk). The variance is asymptotically linear
+by \eqref{lin}. Thus even analyticity does not remove the exception.
+
+Buckley and Feldheim obtained a nonnegative integral formula under a logarithmically
+strengthened second moment \cite[Proposition 4.1]{BF}. After modulation its kernel reduces to $K$.
+In that setting the counterexample already follows from their formula.
+We give a different proof which treats individual chaoses, identifies the limiting random variable
+and lowers the moment assumption. For a real-coordinate approach to winding see \cite{ADL}.
+
+\section{A spectral expansion}
+Use a proper complex Gaussian random measure $Z$ of control $\nu$ and write
+$F(t)=e^{i\mu t} f(t)=\int e^{-itx}Z(dx)$. Its argument increment is $\WT=\Delta(T)+\mu T$.
+Write $I_{k,k}(H)$ for the integral of a separately symmetric kernel against $k$ copies of $Z$
+and $k$ copies of $\bar Z$, with Wick ordering. Our normalization is
+$\E|I_{k,k}(H)|^2=(k!)^2\|H\|_2^2$.
+Equivalently one replaces products of Gaussian linear forms by their Wick products and extends by
+isometry. Pairing a form with its conjugate in the second product gives the two factors $k!$.
+Different bidegrees are orthogonal, and their span with constants is dense by the Gaussian polynomial
+basis. This convention also covers atoms, with repeated coordinates Wick ordered.
+
+Put $S=\sum_{\ell=1}^k x_\ell$, $S'=\sum_{\ell=1}^k y_\ell$ and $D_T(u)=\int_0^T e^{-itu}\dd t$.
+\begin{theorem}\label{chaos}
+Under the first moment assumption alone, $\WT$ is integrable and centered. Its variance is
+\begin{equation}\label{formula}
+ \Var\WT=\int_{-T}^T(T-|t|)K(t)\dd t+
+ \frac12\sum_{k\ge1}\frac{1-|r(T)|^{2k}}{k^2}
+\end{equation}
+in the extended sense. Whenever finite, its $L^2$ expansion is
+\begin{equation}\label{exp}
+ \WT=\sum_{k\ge1}\frac{(-1)^k}{k!}\,I_{k,k}\left(\frac{S+S'}{2k}D_T(S-S')\right).
+\end{equation}
+The variance of the $k$th summand is
+\begin{equation}\label{one}
+ V_k(T)=\int_{-T}^T(T-|t|)|r'(t)|^2 |r(t)|^{2k-2}\dd t
+ +\frac{1-|r(T)|^{2k}}{2k^2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof for bounded spectrum]
+Here $F$ has smooth paths and avoids zero almost surely by the argument below.
+At fixed time $F'$ is independent of $F$ because the spectrum is centered.
+For $0<z<1$ replace $F'/F$ by
+$F'(1-\exp(-z|F|^2/(1-z)))/F$ and integrate its imaginary part.
+The result converges to $\WT$ in $L^1$ as $z\uparrow1$, since $\E|F'/F|<\infty$.
+Writing colons for Wick ordering, the identity
+\[
+ \frac{1-\exp(-z|F|^2/(1-z))}{F}
+ =\sum_{k\ge1}\frac{(-1)^{k-1}z^k}{k!}:F^{k-1}\bar F^k:
+\]
+follows by integrating the generating function
+$\sum_{j\ge0}L_j^{(1)}(u)z^j=(1-z)^{-2}\exp(-uz/(1-z))$
+and using $:F^j\bar F^{j+1}:=(-1)^j j!\bar F L_j^{(1)}(|F|^2)$, also obtained by expanding
+the Wick polynomial. The series converges in $L^2$ since its squared norms sum to
+$\sum z^{2k}/k$. Multiplication by $F'$ preserves Wick ordering and $L^2$ convergence by independence.
+After symmetrization differentiation supplies $-iS/k$. Taking the imaginary part replaces it by
+$-(S+S')/(2k)$, since conjugation interchanges the two variable lists. Integration gives
+\eqref{exp} with the extra factors $z^k$.
+
+For the squared norm use $(S+S')^2=4SS'+(S-S')^2$.
+The first term against $|D_T(S-S')|^2$ gives the integral in \eqref{one}, by
+$\int S e^{-itS}\dd\nu^{\otimes k}=ik r'(t)r(t)^{k-1}$. The second uses
+$u^2|D_T(u)|^2=2-2\cos(Tu)$ and gives the boundary term. This calculation requires only the first
+moment since $\E|SS'|<\infty$ for independent sums. Summing gives \eqref{formula}.
+For finite second moment, centering and Cauchy--Schwarz give
+$|r'(t)|^2\le(\int x^2\dd\nu)(1-|r(t)|^2)$ by subtracting $r(t)$ from the exponential.
+Thus the series converges in $L^2$ as $z\uparrow1$, proving the assertion for bounded spectrum.
+\end{proof}
+
+\section{Passing to rough paths}
+We supply details because passage in probability alone would give no lower bound on the variance.
+Consider $F$ and also its normalized spectral truncations
+$F_R(t)=\nu([-R,R])^{-1/2}\int_{[-R,R]} e^{-itx}Z(dx)$, with the normalizing mass at least $1/2$.
+For any such process $Y$, including $F$, write $r_Y(t)=\E Y(t)\overline{Y(0)}$.
+The increment variance at lag $s$ is bounded by
+\[
+ v(h)=8\int\min(1,h^2 x^2)\nu(dx)=o(h)\qquad (|s|\le h)
+\]
+by dominated convergence. Continuity follows by Gaussian fourth moments. On an interval
+$[t,t+h]$ regress $Y(t+s)=r_Y(s)Y(t)+B(s)$ with $B$ independent of $Y(t)$.
+The residual increments have no larger variance than the original ones. Dyadic subdivision and the
+Gaussian maximum bound give
+\[
+ \left\|\sup_{0\le s\le h}|B(s)|\right\|_2
+ \le C\sum_{j\ge0}\sqrt{(j+1)v(2^{-j}h)}=o(\sqrt h).
+\]
+Indeed at each scale one takes the maximum of at most $2^{j+1}$ increments and sums in $L^2$.
+For small $h$, $|r_Y(s)|\ge1/2$, so a hit of zero forces $|Y(t)|\le2\sup|B|$.
+The bounded planar density and independence give hit probability $o(h)$. Covering a fixed interval
+proves absence of zeros.
+
+Let $A_j(Y)$ sum the principal argument changes along the $2^j$ equal subintervals of $[0,T]$.
+These converge pathwise to the continuous increment. Bisecting a subinterval of length $h$ changes
+its contribution by at most $2\pi$, and only if the triangle of its three values contains zero
+(up to null events or a choice at a tie). For all sufficiently small $h$ this requires
+$|Y(t)|\le 2\max\{|B(h/2)|,|B(h)|\}$, by taking real parts along the direction of $Y(t)$
+and using $\Re r_Y(s)>1/2$.
+
+Let $L_0$ be any fixed real Gaussian linear form in the underlying noise. The probability of this
+last event weighted by $\exp(c|L_0|)$ is at most $C_{c,L_0}v(h)$ for any fixed $c>0$.
+Indeed regress $L_0$ on $Y(t)$ with uniformly bounded coefficients. The joint residual and $B$
+are independent of $Y(t)$. Integrating the Gaussian density times $\exp(C|Y(t)|)$ over the
+indicated disk costs at most a constant times its squared radius. Cauchy--Schwarz and the
+fourth moments of the two residual values finish the estimate.
+Now $\sum_{j\ge0}2^j v(T2^{-j})<\infty$, by summing the geometric bounds on either side of
+$2^j=T|x|$ before integrating. Hence the dyadic sums converge in this weighted $L^1$ uniformly
+in the truncation. For fixed sufficiently fine mesh, the finitely many principal changes converge
+in the same norm as $R\to\infty$. Indeed the endpoint pairs converge in probability and the
+limiting lag has $|r|<1$, so the cut has probability zero. Thus the continuous increments of $F_R$
+converge to $\WT$ in the weighted norm.
+
+\begin{proof}[Completion of Theorem~\ref{chaos}]
+The mean frequency $m_R$ of the normalized truncation tends to zero. Apply the bounded-spectrum
+result after modulation by $e^{im_R t}$. In the original noise each kernel acquires the restriction
+to $[-R,R]^{2k}$ and factor $\nu([-R,R])^{-k}$. Replace $S+S'$ by $S+S'-2km_R$.
+For fixed $k$ the kernels converge in $L^2$ by the integrability argument after \eqref{exp}.
+The deterministic drift tends to zero. Weighted convergence therefore identifies the mean
+and all polynomial pairings of $\WT$ with the coefficients of \eqref{exp}. Products of finitely many
+Gaussian forms are covered by the exponential estimate, using a finite sum of exponentials.
+
+If the squared norms have infinite sum, Bessel's inequality excludes $\WT\in L^2$.
+Otherwise their $L^2$ sum $W$ agrees with $\WT$ against all Gaussian polynomials.
+Both variables are integrable with weight $\exp(c|L_0|)$, so Taylor expansion gives
+$\E[(\WT-W)e^{iL_0}]=0$ for every such form. Uniqueness of Fourier transforms in each finite
+set of coordinates, then generation of the Gaussian sigma field, gives $\WT=W$.
+Summing \eqref{one} by monotone convergence proves \eqref{formula}.
+\end{proof}
+
+\section{Long times}
+\begin{proof}[Proof of Theorem~\ref{main}]
+In each summand of \eqref{exp}, $D_T(S-S')/T$ converges to $\ind_{\{S=S'\}}$.
+For $T\ge1$ the squared kernel apart from constants is bounded by $4|SS'|+4$,
+so convergence holds in $L^2$. To pass through the series, let $Q_m$ be the orthogonal
+projection onto the displayed bidegrees with $k>m$. This projection commutes with time shifts
+of the noise, which multiply the spectral coordinates by phases. Additivity and stationarity give
+\[
+ \|Q_m\WT\|_2\le\lfloor T\rfloor\|Q_m W_1\|_2+
+ \sup_{0\le t\le1}\|W_t\|_2.
+\]
+The last term is finite by \eqref{formula}. Thus the limiting random variable is given by
+\eqref{exp} with the time integral replaced by the equality indicator.
+Its variance is \eqref{quad}, since two independent sums can agree only on their common atoms,
+up to a null event. A nonzero atom contributes at $k=1$. If the only possible atom is zero, every
+convolution has the same property since a nonatomic measure convolved with any probability is nonatomic.
+
+Dividing \eqref{formula} by $T$ gives \eqref{lin} by monotone convergence. Positivity follows
+from nondegeneracy. If the integral is finite then $r'\in L^2$, which by Plancherel and uniqueness
+is equivalent to $x\nu(dx)$ having an $L^2$ density. Conversely, the density implies
+$\nu$ is absolutely continuous on $\R\setminus\{0\}$. Hence $r(t)\to\nu(\{0\})<1$ at infinity by the
+Riemann--Lebesgue lemma. The tail integral is then finite by $r'\in L^2$, and local integrability
+was assumed.
+\end{proof}
+
+\medskip
+\noindent\textit{Research note.} This AI-assisted preprint has not undergone independent peer review.
+\begin{thebibliography}{9}
+\bibitem{BF} J. Buckley and N. Feldheim, \emph{The winding of stationary Gaussian processes},
+Probab. Theory Related Fields \textbf{172} (2018), 583--614.
+\href{https://doi.org/10.1007/s00440-017-0816-7}{doi:10.1007/s00440-017-0816-7}.
+\href{https://arxiv.org/abs/1606.08208}{arXiv:1606.08208}.
+\bibitem{F} N. Feldheim, \emph{Variance of the number of zeroes of shift-invariant Gaussian analytic functions},
+Israel J. Math. \textbf{227} (2018), 753--792.
+\href{https://arxiv.org/abs/1309.2111}{arXiv:1309.2111}.
+\bibitem{ADL} J.-M. Aza\"is, F. Dalmao and J. R. Le\'on,
+\emph{Studying the winding number for stationary Gaussian processes using real variables},
+\href{https://arxiv.org/abs/2004.10333}{arXiv:2004.10333}.
+\end{thebibliography}
+\end{document}

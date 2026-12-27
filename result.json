@@ -1,0 +1,44 @@
+{
+  "repo": "Buckley-Feldheim-Gaussian-Winding-Atoms",
+  "title": "The exceptional frequency for the winding of a stationary Gaussian process",
+  "description": "Buckley–Feldheim, PTRF 172 (2018), third question in §2.1. Quadratic Gaussian winding variance occurs exactly for a spectral atom away from the mean. Explicit chaos expansion and linear criterion. AI-assisted preprint.",
+  "question": "The winding of stationary Gaussian processes, §2.1, third question of the published version (second question in arXiv:1606.08208). Proposed converse of Theorem 4. See also Feldheim arXiv:1309.2111 Remark 1.5.",
+  "result": "An atom at the spectral mean alone is compatible with linear winding variance even for an entire proper complex Gaussian process. A nonzero quadratic coefficient occurs exactly for an atom away from the mean. The coefficient is given by an explicit convolution sum. A centered first derivative in L2 characterizes linear variance under local integrability of the variance kernel. The chaos and extended-variance formulas assume only a first absolute spectral moment.",
+  "source_doi": "10.1007/s00440-017-0816-7",
+  "source_arxiv": "1606.08208",
+  "keywords": [
+    "Buckley Feldheim Theorem 4",
+    "stationary Gaussian winding",
+    "quadratic winding variance",
+    "spectral barycenter",
+    "Gaussian analytic functions",
+    "Wiener chaos",
+    "mean motion",
+    "increment of argument",
+    "spectral atom",
+    "winding number"
+  ],
+  "topics": [
+    "probability",
+    "gaussian-processes",
+    "winding-number",
+    "spectral-analysis",
+    "complex-analysis",
+    "stochastic-processes",
+    "wiener-chaos",
+    "preprint"
+  ],
+  "msc2020": [
+    "60G15",
+    "60G10",
+    "60H07",
+    "30B20"
+  ],
+  "author": "Zhouding Liu",
+  "date": "2026-12-27",
+  "version": "1.0.0",
+  "status": "AI-assisted preprint. No independent peer review. No priority certification.",
+  "manuscript": "Winding.pdf",
+  "source": "Winding.tex",
+  "checks": "check.py"
+}
